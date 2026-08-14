@@ -1,0 +1,18 @@
+{
+  "business_name": "Second Wife Lounge",
+  "business_type": "restaurant",
+  "category": "Cafe & Lounge",
+  "location": "Islamabad",
+  "review_count": 512,
+  "rating": 4.3,
+  "address": "Gulberg Greens, Islamabad",
+  "features": [
+    "Menu Showcase",
+    "Event Booking",
+    "Photo Gallery",
+    "Social Feed"
+  ],
+  "demo_folder": "F:\\agency\\demo\\second-wife-lounge",
+  "preview_path": "second-wife-lounge/index.html",
+  "status": "DEMO_READY"
+}

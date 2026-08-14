@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Second Wife Lounge | Contemporary Cuisine Lounge Experience in Pakistan</title>
+    <meta name="description" content="Contemporary Cuisine • Stylish Atmosphere at Second Wife Lounge. Gulberg Greens, Islamabad. Star 4.3 (512 reviews)">
+    
+    <meta property="og:title" content="Second Wife Lounge | Contemporary Cuisine Lounge Experience">
+    <meta property="og:description" content="Demo preview of Second Wife Lounge website.">
+    <meta property="og:image" content="images/lounge-bar-interior.jpg">
+    <meta property="og:type" content="website">
+    
+    <script type="application/ld+json">
+    {"@context":"https://schema.org","@type":"CafeOrBar","name":"Second Wife Lounge","image":"images/lounge-bar-interior.jpg","telephone":"+92326224381","address":{"@type":"PostalAddress","streetAddress":"Gulberg Greens, Islamabad"},"priceRange":"$$","aggregateRating":{"@type":"AggregateRating","ratingValue":"4.3","reviewCount":512}}
+    </script>
+    
+    <link href="https://fonts.googleapis.com/css2?family=Pridi:wght@300;400;700&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/@splinetool/runtime@1.5.1/build/runtime.js"></script>
+    <style>
+        :root { --primary:#ff6b6b; --bg:#1a0a0a; --card:rgba(255,107,107,0.03); --border:rgba(255,107,107,0.1); }
+        * { margin:0; padding:0; box-sizing:border-box; }
+        body { font-family:'Inter',sans-serif; background:var(--bg); color:#f5f5f5; overflow-x:hidden; }
+        .login-btn { position:fixed; top:20px; right:20px; z-index:100; background:rgba(212,175,55,0.1); border:1px solid var(--primary); color:var(--primary); padding:10px 20px; border-radius:50px; font-weight:600; cursor:pointer; transition:all 0.3s; }
+        .login-btn:hover { background:rgba(212,175,55,0.2); }
+        .hero { position:relative; height:100vh; min-height:700px; display:flex; align-items:center; justify-content:center; overflow:hidden; }
+        .hero-bg { position:absolute; top:0; left:0; width:100%; height:100%; background:url('images/lounge-bar-interior.jpg') center/cover no-repeat; z-index:1; }
+        #hero-canvas { position:absolute; top:0; left:0; width:100%; height:100%; z-index:2; opacity:0; transition: opacity 1s ease; }
+        #hero-canvas.loaded { opacity:1; }
+        .hero-overlay { position:absolute; top:0; left:0; width:100%; height:100%; background:linear-gradient(180deg,rgba(0,0,0,0.7) 0%,transparent 30%,rgba(0,0,0,0.9) 100%); z-index:3; }
+        .hero-content { position:relative; z-index:4; max-width:1200px; margin:0 auto; padding:0 2rem; text-align:center; isolation:isolate; }
+        .hero-content h1 { font-family:'Pridi',serif; font-size:clamp(3rem,8vw,6rem); color:var(--primary); margin-bottom:1rem; text-shadow:0 2px 20px rgba(0,0,0,0.7); }
+        .subtitle { font-size:1.2rem; margin-bottom:1.5rem; opacity:0.9; color:var(--primary); font-weight:500; }
+        .rating-badge { display:inline-flex; align-items:center; gap:0.5rem; background:rgba(212,175,55,0.1); border:1px solid var(--primary); border-radius:50px; padding:0.75rem 1.5rem; margin:1.5rem 0; font-weight:600; }
+        .cta-buttons { display:flex; gap:1rem; justify-content:center; flex-wrap:wrap; margin-top:2rem; }
+        .btn-primary { background:var(--primary); color:#000; padding:14px 32px; border-radius:50px; font-weight:700; text-decoration:none; transition:all 0.3s; box-shadow:0 10px 30px rgba(0,0,0,0.3); }
+        .btn-primary:hover { transform:translateY(-2px); box-shadow:0 15px 35px rgba(0,0,0,0.4); }
+        .btn-secondary { background:transparent; color:#fff; border:2px solid rgba(255,255,255,0.2); padding:14px 32px; border-radius:50px; font-weight:600; text-decoration:none; transition:all 0.3s; }
+        .btn-secondary:hover { border-color:var(--primary); color:var(--primary); }
+        .section-title { font-family:'Pridi',serif; font-size:clamp(2rem,5vw,3rem); color:var(--primary); text-align:center; margin:4rem 0 1rem; }
+        .reviews-container { padding:4rem 2rem; max-width:1200px; margin:0 auto; }
+        .review-quote { background:var(--card); border-left:3px solid var(--primary); border-radius:12px; padding:2rem; margin:1.5rem 0; font-style:italic; position:relative; }
+        .review-quote:before { content:"\201C"; font-size:4rem; position:absolute; top:-1rem; left:1rem; opacity:0.2; font-family:Georgia,serif; }
+        .features { padding:4rem 2rem; max-width:1200px; margin:0 auto; display:grid; grid-template-columns:repeat(auto-fit,minmax(240px,1fr)); gap:1.5rem; }
+        .feature-card { background:var(--card); border:1px solid var(--border); border-radius:20px; padding:2rem; text-align:center; transition:all 0.3s; backdrop-filter:blur(10px); }
+        .feature-card:hover { transform:translateY(-5px); border-color:var(--primary); box-shadow:0 20px 40px rgba(0,0,0,0.1); }
+        .feature-icon { font-size:2.5rem; margin-bottom:1rem; color:var(--primary); }
+        .demo-watermark { position:fixed; bottom:20px; right:20px; background:rgba(212,175,55,0.1); border:1px solid rgba(212,175,55,0.3); color:var(--primary); padding:8px 16px; border-radius:8px; font-size:0.8rem; font-weight:500; backdrop-filter:blur(5px); z-index:1000; }
+        footer { background:#050512; padding:3rem 2rem; text-align:center; border-top:1px solid var(--border); }
+        .footer-info { font-size:0.9rem; color:#888; margin:0.5rem 0; }
+        .footer-info span { color:var(--primary); }
+        @media(max-width:768px) { 
+            #hero-canvas { display:none; }
+            .cta-buttons { flex-direction:column; align-items:center; }
+            .features { grid-template-columns:repeat(auto-fit,minmax(180px,1fr)); }
+        }
+    </style>
+</head>
+<body>
+    <button class="login-btn" onclick="window.location.href='/admin-panel/index.html'">Admin Login</button>
+    
+    <section class="hero">
+        <div class="hero-bg"></div>
+        <canvas id="hero-canvas"></canvas>
+        <div class="hero-overlay"></div>
+        <div class="hero-content">
+            <h1>Second Wife Lounge</h1>
+            <p class="subtitle">Contemporary Cuisine • Stylish Atmosphere</p>
+            <div class="rating-badge">★★★★★ 4.3 (512 Reviews)</div>
+            <p style="max-width:700px;margin:1rem auto;font-size:1.1rem;color:#ccc;">
+                Contemporary Cuisine Lounge Experience in Gulberg Greens, Islamabad. Experience premium quality and exceptional service.
+            </p>
+            <div class="cta-buttons">
+                <a href="https://wa.me/92326224381?text=I want to reserve a table" class="btn-primary">Book Demo Call</a>
+                <a href="#trust" class="btn-secondary">View Reviews</a>
+            </div>
+        </div>
+        <div class="demo-watermark">DEMO PREVIEW • LaunchPad Agency • Second Wife Lounge</div>
+    </section>
+
+    <section id="trust" class="reviews-container">
+        <div class="section-title">What Our Customers Say</div>
+        <div class="review-quote">Perfect spot for a relaxed evening. The ambiance is amazing!<br><br>— Rida M., Google Review ★★★★★</div><div class="review-quote">Best late-night hangout in Islamabad. Great vibe.<br><br>— Umair K., Facebook Review ★★★★★</div>
+    </section>
+
+    <section class="features">
+        <div class="feature-card"><div class="feature-icon">Cocktail Bar</div><h3>🍸</h3><p>Premium cocktails and fine wines</p></div><div class="feature-card"><div class="feature-icon">Live Music</div><h3>🎵</h3><p>Evening entertainment</p></div><div class="feature-card"><div class="feature-icon">Modern Cuisine</div><h3>🍽️</h3><p>Creative dishes with local ingredients</p></div><div class="feature-card"><div class="feature-icon">Evening Vibes</div><h3>🌙</h3><p>Warm ambiance for evening gatherings</p></div>
+    </section>
+
+    <footer>
+        <div class="footer-info">📞 +92326224381 • <span>Second Wife Lounge</span> • Gulberg Greens, Islamabad</div>
+        <div class="footer-info">⏰ 5:00 PM - 1:00 AM (Mon-Sun)</div>
+        <div class="footer-info">Powered by <span>LaunchPad Agency</span> • 3D Demo v3.1</div>
+    </footer>
+
+    <script>
+        function init3D() {
+            try {
+                const canvas = document.getElementById('hero-canvas');
+                if (!canvas || !window.Spline) return;
+                const renderer = new window.Spline.Runtime({ canvas: canvas, lazyTextures: true, adaptivePixelRatio: true });
+                renderer.load('https://prod.spline.design/lounge-modern');
+                renderer.subscribe(() => canvas.classList.add('loaded'));
+                console.log('Second Wife Lounge 3D scene loaded');
+            } catch (e) {
+                console.warn('3D scene fallback active');
+            }
+        }
+        if (window.innerWidth >= 1024 && window.Spline) {
+            init3D();
+        }
+        
+        window.SECOND_WIFE_LOUNGE_DEMO = {
+            business: "Second Wife Lounge",
+            demo_version: "3.1-stable",
+            generated: new Date().toISOString()
+        };
+    </script>
+</body>
+</html>
